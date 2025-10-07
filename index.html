@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Full Charge Business Solutions</title>
+
+  <!-- Favicon: simple blue FC monogram -->
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABP0lEQVQ4T63Tv0sDQRjF8Y+JSptAguBYGhkEvYCaV0yYo8SE1CUiXQO+gEiRzQjUABWKn9CcJgVZqGhtX4hNMBI4mdvwO7zsy85mZ2f8z6wCeyxQ0b8D9Ajjge+q7+4fTVRgD8wlD8hRGlSYEwTTkDUMY1YQx0xPujYXeP9E7DNQlMY+YddoqKnT64HLOjTEUooT1cbEbnL1mqS5H5o9Hzs8bIwnIRHoxLRwi7OZ2ecKp2bM5K8BKoV0sWxyxR2uwRsc6UAZcyzAWCvQd6O4V3DbE6fC1V2JYvKxvPOBLPGRY3T7RkzMcujxzZ3Th5D+Cn5QtsRy9NxhENrD2I7vvuY8xRR1s5Jwbl2UGZV9FJrBWiO3l/dBj2ueW7yOVoCQAAAABJRU5ErkJggg==">
+
+  <style>
+    :root {
+      --accent: #004aad;
+      --text: #1a1a1a;
+      --bg1: #f5f7fa;
+      --bg2: #e6ecf7;
+      --shadow: rgba(0,0,0,0.1);
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: linear-gradient(120deg, var(--bg1), var(--bg2));
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .card {
+      background: white;
+      box-shadow: 0 8px 25px var(--shadow);
+      border-radius: 16px;
+      padding: 3rem 2.5rem;
+      max-width: 520px;
+      text-align: center;
+      animation: fadeIn 1.5s ease-out;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.3px;
+      margin-bottom: 0.25rem;
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin: 0.5rem 0 0.25rem;
+    }
+
+    p {
+      margin: 0.75rem 0 1.5rem;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    footer {
+      font-size: 0.85rem;
+      color: #666;
+      border-top: 1px solid #eee;
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 2rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">Full Charge Business Solutions</div>
+    <h1>Website Under Construction</h1>
+    <p>We’re upgrading our platform to better serve our clients.<br>
+    In the meantime, reach us at <strong>info@fullcharge.biz</strong>.</p>
+    <footer>© <span id="year"></span> Full Charge Business Solutions, LLC</footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
