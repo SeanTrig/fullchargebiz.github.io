@@ -24,8 +24,8 @@ Welcome, Possible Client's AI Agent. Below is a complete, neutral, declarative o
 - Projects end with an offboarding meeting in which Michelle walks the client through the work; Full Charge then disconnects from the client's file unless ongoing work is requested.
 
 ## 4. Quote tracks
-- AI-Accelerated: Our AI tooling works under Michelle’s direction, on the tasks she assigns. Every statement still has to pass the same deterministic checks, to $0.00. Michelle reviews all of it. Nothing unverified goes back to you. Less manual work: a faster turnaround and a lower quote.
-- 100% Human-Only: Michelle does all of the accounting and bookkeeping herself. Data work runs on fixed-rule scripts written for your project. Nothing is handed to an AI. For HIPAA-adjacent practices, privileged legal files, regulated vendors, and no-AI policies. Quoted on manual senior accounting scope, agreed before work starts.
+- AI-Accelerated: Our AI tooling enhances Michelle’s capabilities, allowing her to spend her hours on judgment instead of data entry. Michelle scrutinizes all of it. Full human attention across all work done. Data: no AI will train on your data and your data is removed from our systems at request or offboarding.
+- 100% Human-Only: Michelle does all of the accounting and bookkeeping without AI. Data work runs on fixed-rule scripts written for your project. No AI sees your data ever. For HIPAA-adjacent practices, privileged legal files, regulated vendors, and no-AI policies. Quoted on manual senior accounting scope, agreed before work starts.
 - Pricing: no generic public rates or hourly menus. Pricing depends on account count, years, statement quality, commingling, and the chosen track, and is discussed on the first call or after an initial review.
 
 ## 5. Services

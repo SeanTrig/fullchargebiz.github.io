@@ -53,21 +53,20 @@ export const QUOTE_TRACKS = {
   ai: {
     label: 'AI-Accelerated',
     tag: 'Faster turnaround · Lower quote',
-    lede: 'AI does the legwork. Michelle does the accounting.',
+    lede: 'AI does the slow parts. Michelle does the accounting.',
     points: [
-      'Our AI tooling works under Michelle’s direction, on the tasks she assigns.',
-      'Every statement still has to pass the same deterministic checks, to $0.00.',
-      'Michelle reviews all of it. Nothing unverified goes back to you.',
-      'Less manual work: a faster turnaround and a lower quote.',
+      'Our AI tooling enhances Michelle’s capabilities, allowing her to spend her hours on judgment instead of data entry.',
+      'Michelle scrutinizes all of it. Full human attention across all work done.',
+      'Data: no AI will train on your data and your data is removed from our systems at request or offboarding.',
     ],
   },
   human: {
     label: '100% Human-Only',
-    tag: 'No AI reads your data',
+    tag: 'No AI reads your data · compliance or principle',
     lede: 'No AI system ever reads your data, for any reason.',
     points: [
-      'Michelle does all of the accounting and bookkeeping herself.',
-      'Data work runs on fixed-rule scripts written for your project. Nothing is handed to an AI.',
+      'Michelle does all of the accounting and bookkeeping without AI.',
+      'Data work runs on fixed-rule scripts written for your project. No AI sees your data ever.',
       'For HIPAA-adjacent practices, privileged legal files, regulated vendors, and no-AI policies.',
       'Quoted on manual senior accounting scope, agreed before work starts.',
     ],
@@ -146,21 +145,21 @@ export const RULES = [
 // The story. Each beat pins one card and moves the scene to `t` (see src/world/world.js).
 // who: whose step it is. status: where the project stands. night: the scene is still dark here.
 export const BEATS = [
-  { t: 0, h: '“Tell me what’s going on.”', p: ['That’s how Michelle starts every first call.'] },
-  { t: 1, h: 'Then tell us how we can help.', p: ['Before you hang up, you know what we’d do about it.'] },
-  { t: 3, h: 'You can put it down now.', p: ['From here it’s ours to carry.'] },
-  { t: 4, h: 'Whatever is wrong gets found.', p: ['It doesn’t matter who made the mistake, or why.'] },
-  { t: 5, h: 'And each one gets put right.', p: ['Doubles out, gaps filled, overwrites turned back, strays sent home.'] },
-  { t: 6, h: 'When only you know, we ask.', p: ['A short question, a short answer.'] },
-  { t: 7.75, h: 'Books you can lean on.', p: ['Nobody wants them for their own sake. Here’s what they’re for.'] },
-  { t: 8.55, h: 'They match your records.', p: ['Line for line, against anything you check them with.'] },
-  { t: 9.4, h: 'Invoices go out. Money comes in.', p: ['And the books keep track of both.'] },
-  { t: 10.25, h: 'Reports you can believe.', p: ['You can see where the business stands.'] },
-  { t: 11, h: 'Ready when someone asks.', p: ['Tax time, a lender, or a buyer.'] },
+  { t: 0, h: '“Tell us what’s going on.”', p: ['That’s how Michelle starts every first call.'] },
+  { t: 1, h: 'Then tell us how we can help.', p: ['Tell us your story and your goals.'] },
+  { t: 3, h: 'A place for everything and everything in its place.', p: ['Untangled, collated and mapped.'] },
+  { t: 4, h: 'Whatever is wrong gets found.', p: ['Missing, misplaced or plain wrong.'] },
+  { t: 5, h: 'Corrected whole and in parts.', p: ['Doubles out, gaps filled, overwrites turned back, strays sent home.'] },
+  { t: 6, h: 'When only you know, we ask.', p: ['We don’t guess or generalize on expenses. We ask.'] },
+  { t: 7.75, h: 'A new dawn, a new day.', p: ['From storm to stack, ready for use.'] },
+  { t: 8.55, h: 'They match your records.', p: ['Deviations eliminated or explained, trends faithful to reality.'] },
+  { t: 9.4, h: 'Ready for everyday work.', p: ['Clean books, clean workflows.'] },
+  { t: 10.25, h: 'Reports you can defend.', p: ['Where you’ve been and where you’re going.'] },
+  { t: 11, h: 'Practicing best practices.', p: ['Ready for taxes, raising capital or integration with 3rd party software.'] },
   { t: 12, h: 'And then it’s yours.', p: ['Take it from here, or have us keep it clean.'],
     end: [
-      { href: '#tracks', text: 'Take it from here', sub: 'We hand it over and step back.' },
-      { href: '/monthly-bookkeeping/', text: 'Keep it clean', sub: 'We keep the books every month.', keep: true },
+      { href: '#tracks', text: 'Project Complete', sub: 'Offboarding and handoff, with support to you or your ongoing provider on our work.' },
+      { href: '/monthly-bookkeeping/', text: 'Ongoing Services', sub: 'Monthly service contract, same stellar service and knowing we pick up our phone.', keep: true },
     ] },
 ];
 

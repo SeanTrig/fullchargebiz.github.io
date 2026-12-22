@@ -277,7 +277,6 @@ ${BEATS.map((b, i) => `        <li><button type="button" data-goto="${i}" aria-l
     <p class="split-hint" aria-hidden="true">Drag the line</p>
     <div class="wrap">
       <div class="noprice">
-        <p><strong>There are no prices on this website.</strong> Two files with the same revenue can hide completely different problems. We scope yours on the first call, or after a first look when the records run deep, and settle which track fits your rules before any work starts.</p>
         <a class="btn" href="${B.phoneHref}">Call <span class="num">${B.phone}</span></a>
       </div>
     </div>
@@ -287,7 +286,7 @@ ${BEATS.map((b, i) => `        <li><button type="button" data-goto="${i}" aria-l
     <div class="wrap">
       <p class="eyebrow"><b>06</b> Who picks up</p>
       <h2 class="big" id="people-h">Two principals. No account managers.</h2>
-      <p class="lede">Call ${B.phone} and you reach Michelle or Sean, the people who do the work. Not a call center, not an offshore back office, not a salesperson who hands you off.</p>
+      <p class="lede">Call ${B.phone} and you reach Michelle, the accountant who does the work. Not a call center, not an offshore back office, not a salesperson who hands you off.</p>
       <div class="people">
 ${PRINCIPALS.map((p) => `        <div class="person">
           <h3>${esc(p.name)}</h3>
