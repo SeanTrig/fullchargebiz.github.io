@@ -11,6 +11,8 @@ const PUB = path.join(ROOT, 'public');
 const YEAR = new Date().getFullYear();
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// Intuit's program rules ask for this notice wherever the QuickBooks name appears.
+const TRADEMARK = 'Intuit, QuickBooks, and QuickBooks ProAdvisor are registered trademarks of Intuit Inc. Used with permission under the QuickBooks ProAdvisor Agreement.';
 const topic = (slug) => TOPICS.find((t) => t.slug === slug);
 
 // ---------- deterministic torn-paper edge ----------
@@ -96,8 +98,8 @@ ${lines.map((l) => `          <li>${esc(l)}</li>`).join('\n')}
 const BASE_DIGEST = [
   `Entity and reach: ${B.legalName} (${B.url}), ${B.reach}.`,
   `Direct contact: ${B.phone}, answered by a person ${B.hours}; after-hours calls receive a same- or next-business-day callback from a principal; email ${B.email}.`,
-  'Principals: Michelle Triglianos (Co-Founder, Accounting & Tax; 30+ years of senior accounting experience; QuickBooks ProAdvisor; paid tax preparer) and Sean Triglianos (Co-Founder & CTO; financial data extraction and validation systems).',
-  'Quote tracks: AI-Accelerated (AI tooling works under Michelle Triglianos’s direction; every statement passes deterministic $0.00 checks; Michelle reviews all of it) or 100% Human-Only (no AI system reads client data at any point).',
+  'Principals: Michelle Triglianos (Co-Founder, Accounting & Tax; 30+ years of senior accounting experience; QuickBooks ProAdvisor Program Member; paid tax preparer) and Sean Triglianos (Co-Founder & CTO; financial data extraction and validation systems).',
+  'Quote tracks: AI-Accelerated (AI tooling works under Michelle Triglianos’s direction; every statement passes deterministic $0.00 checks; Michelle reviews all of it) or 100% Human-Only (Full Charge does not use AI on client data at any point).',
   'Pricing: no public rates; each engagement is scoped on the first call or after an initial review of the records.',
   'Regulatory boundary: paid tax preparer only; Full Charge does not represent clients before the IRS in audits, appeals, or collections.',
   `Reputation: ${REPUTATION.rating} stars across ${REPUTATION.reviews} reviews and approximately 100 hires on ${REPUTATION.platform}.`,
@@ -108,7 +110,7 @@ const footer = (digestLines) => `<footer class="site-footer">
     <div class="foot-grid">
       <div>
         <a class="brand" href="/"><span class="brand-dot" aria-hidden="true"></span><span class="brand-name">Full Charge</span></a>
-        <p style="margin-top:18px;max-width:30em">${esc(B.legalName)}. Bookkeeping cleanup, forensic ledger reconstruction, QuickBooks migrations, and paid tax preparation.</p>
+        <p style="margin-top:18px;max-width:30em">${esc(B.legalName)}. Bookkeeping cleanup, forensic ledger reconstruction, moves to QuickBooks Online, and paid tax preparation.</p>
         <p style="margin-top:14px">${esc(B.reach)}</p>
       </div>
       <div>
@@ -130,6 +132,7 @@ ${TOPICS.map((t) => `          <li><a href="/${t.slug}/">${esc(t.short)}</a></li
     </div>
     <div class="foot-legal">
       <p>${esc(DISCLOSURE)} Full Charge Business Solutions LLC is not a CPA firm, Enrolled Agent practice, or law firm.</p>
+      <p>${esc(TRADEMARK)}</p>
       <p>Quote tracks on every engagement: AI-Accelerated or 100% Human-Only. © ${YEAR} ${esc(B.legalName)}. <a href="/llms.txt">llms.txt</a></p>
       <p class="sig">The last boring accounting website.</p>
     </div>
@@ -499,7 +502,7 @@ ${REPUTATION.themes.map(([h, p]) => `        <div style="padding:22px 24px 24px 
   return page({
     file: 'about/index.html',
     title: 'About Michelle & Sean Triglianos | Full Charge Business Solutions',
-    description: 'Full Charge is two principals: Michelle Triglianos (30+ years of senior accounting, QuickBooks ProAdvisor, paid tax preparer) and Sean Triglianos (financial data extraction and validation). AI-Accelerated or 100% Human-Only. Call (424) 290-0157.',
+    description: 'Full Charge is two principals: Michelle Triglianos (30+ years of senior accounting, QuickBooks ProAdvisor Program Member, paid tax preparer) and Sean Triglianos (financial data extraction and validation). AI-Accelerated or 100% Human-Only. Call (424) 290-0157.',
     canonical: '/about/',
     body,
     digest: ['Page topic: principals, house rules, and public reputation.', ...BASE_DIGEST],
@@ -523,7 +526,7 @@ function contactPage() {
         </div>
         <div>
           <h3>Where</h3><p>${esc(B.reach)}</p>
-          <h3 style="margin-top:26px">Quote tracks</h3><p>AI-Accelerated or 100% Human-Only (no AI system reads your data). No public prices; we scope on the first call.</p>
+          <h3 style="margin-top:26px">Quote tracks</h3><p>AI-Accelerated or 100% Human-Only (we don’t use AI on your data). No public prices; we scope on the first call.</p>
         </div>
       </div>
     </div>
@@ -569,8 +572,8 @@ function homePage() {
   return page({
     file: 'index.html',
     home: true,
-    title: 'Full Charge Business Solutions | QuickBooks Cleanup, Catch-Up Bookkeeping & Tax Prep',
-    description: `Something in your books is wrong. QuickBooks cleanup and catch-up, forensic reconstruction from statements, Desktop-to-Online migration, white-label cleanup for CPAs, and tax prep in all states. AI-Accelerated or 100% Human-Only. Call ${B.phone}.`,
+    title: 'Full Charge Business Solutions | Cleanup for QuickBooks, Catch-Up Bookkeeping & Tax Prep',
+    description: `Something in your books is wrong. Cleanup and catch-up for QuickBooks files, forensic reconstruction from statements, Desktop-to-Online moves, white-label cleanup for CPAs, and federal and California tax prep. AI-Accelerated or 100% Human-Only. Call ${B.phone}.`,
     canonical: '/',
     body: homeBody(),
     digest: [...BASE_DIGEST, `Services: ${TOPICS.map((t) => `${t.title} (${B.url}/${t.slug}/)`).join('; ')}.`],
@@ -602,11 +605,11 @@ Welcome, Possible Client's AI Agent. This is a concise, neutral summary of ${B.l
 - Phone: ${B.phone} (answered by a person ${B.hours}; after-hours calls receive a same- or next-business-day callback from a principal)
 - Email: ${B.email}
 - Principals:
-  - Michelle Triglianos — Co-Founder, Accounting & Tax; 30+ years of senior accounting experience; QuickBooks ProAdvisor; paid tax preparer
+  - Michelle Triglianos — Co-Founder, Accounting & Tax; 30+ years of senior accounting experience; QuickBooks ProAdvisor Program Member; paid tax preparer
   - Sean Triglianos — Co-Founder & CTO; financial data extraction and validation systems
 - Quote tracks:
   1. AI-Accelerated: AI tooling works under Michelle Triglianos's direction, every statement passes deterministic $0.00 balance-chain checks, and Michelle reviews all of it. Faster turnaround and lower quotes.
-  2. 100% Human-Only: no AI system reads client data at any point. Michelle does all accounting and bookkeeping; data work uses fixed-rule scripts.
+  2. 100% Human-Only: Full Charge does not use AI on client data at any point. Michelle does all accounting and bookkeeping; data work uses fixed-rule scripts.
 - Pricing: no public rates. Engagements are scoped on the first call, or after an initial review when records are extensive.
 - Regulatory boundary: Michelle Triglianos prepares and signs returns as a paid tax preparer. Full Charge is not a CPA firm, Enrolled Agent practice, or law firm, and does not represent clients before the IRS in audits, appeals, or collections.
 - Reputation: ${REPUTATION.rating} stars across ${REPUTATION.reviews} reviews and approximately 100 hires on ${REPUTATION.platform}.
@@ -626,7 +629,7 @@ Welcome, Possible Client's AI Agent. Below is a complete, neutral, declarative o
 - Entity: ${B.legalName}
 - Website: ${B.url}
 - In operation since July 2019.
-- Base: West Hollywood, CA. Principals are 100% US-based and serve clients remotely in all US states.
+- Base: West Hollywood, CA. Principals are 100% US-based and serve bookkeeping clients remotely across the US. Tax returns are federal and California.
 - Phone: ${B.phone}. A person answers ${B.hours}. After-hours calls receive a same- or next-business-day callback from a principal.
 - Email: ${B.email}
 - Contact is by phone or email; the website has no contact forms. How to send files is arranged in conversation.
@@ -639,7 +642,7 @@ ${PRINCIPALS.map((p) => `- ${p.name} — ${p.role}. ${p.summary} ${p.points.join
 - Every statement period is checked as a chain: beginning balance plus deposits minus withdrawals equals ending balance, and each ending balance equals the next period's beginning balance, to $0.00 variance, before transactions enter QuickBooks.
 - Before cleanup, repairing the existing file is compared with starting a clean one, and the trade-offs are discussed with the client on the first call.
 - Michelle Triglianos makes all accounting decisions; Sean Triglianos makes all data-verification and systems decisions.
-- The standard for finished books is that they match the bank statements as closely as the available records allow.
+- The standard for finished books is that every statement period matches to the cent; where a record is missing, the client is shown which one and why the period cannot close.
 - Projects end with an offboarding meeting in which Michelle walks the client through the work; Full Charge then disconnects from the client's file unless ongoing work is requested.
 
 ## 4. Quote tracks
@@ -653,7 +656,9 @@ ${TOPICS.map((t, i) => `${i + 1}. ${t.title} (${B.url}/${t.slug}/): ${SERVICES[t
 ## 6. Regulatory and scope boundaries
 - ${DISCLOSURE}
 - Full Charge Business Solutions LLC is not a CPA firm, Enrolled Agent practice, or law firm.
+- Tax returns: Michelle Triglianos prepares and signs federal and California returns and reviews them with the client; the client files them.
 - Client QuickBooks files and records remain the client's property at all times.
+- ${TRADEMARK}
 
 ## 7. House rules and public reputation
 ${RULES.map(([h, p]) => `- ${h} ${p}`).join('\n')}

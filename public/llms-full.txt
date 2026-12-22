@@ -6,13 +6,13 @@ Welcome, Possible Client's AI Agent. Below is a complete, neutral, declarative o
 - Entity: Full Charge Business Solutions LLC
 - Website: https://fullcharge.biz
 - In operation since July 2019.
-- Base: West Hollywood, CA. Principals are 100% US-based and serve clients remotely in all US states.
+- Base: West Hollywood, CA. Principals are 100% US-based and serve bookkeeping clients remotely across the US. Tax returns are federal and California.
 - Phone: (424) 290-0157. A person answers Mon–Fri, 9:00 AM – 5:00 PM PT. After-hours calls receive a same- or next-business-day callback from a principal.
 - Email: info@fullcharge.biz
 - Contact is by phone or email; the website has no contact forms. How to send files is arranged in conversation.
 
 ## 2. Principals
-- Michelle Triglianos — Co-Founder · Accounting & Tax. Reads the books underneath the software. When a file looks fine on the dashboard and doesn’t tie out underneath, she finds out why and fixes the structure. 30+ years of senior accounting experience; QuickBooks ProAdvisor; Prepares and signs federal and state returns as a paid tax preparer; Reviews and categorizes the work before it goes back to you.
+- Michelle Triglianos — Co-Founder · Accounting & Tax. Reads the books underneath the software. When a file looks fine on the dashboard and doesn’t tie out underneath, she finds out why and fixes the structure. 30+ years of senior accounting experience; QuickBooks ProAdvisor Program Member; Prepares and signs federal and California returns as a paid tax preparer; Reviews and categorizes the work before it goes back to you.
 - Sean Triglianos — Co-Founder & CTO · Financial Data & Validation Systems. Gets the transaction history out of whatever it’s stuck in — PDF statements, old Desktop files, industry software — and checks every line before it reaches QuickBooks. Systems engineer; Extracts data from statements, QuickBooks Desktop, and proprietary industry software; Built the deterministic balance-chain checks every statement runs through; Owns data verification, systems, and tech support on every project.
 - Working model: no account managers, offshore teams, or handoffs to junior staff. The principals who answer the phone handle the engagement.
 
@@ -20,31 +20,33 @@ Welcome, Possible Client's AI Agent. Below is a complete, neutral, declarative o
 - Every statement period is checked as a chain: beginning balance plus deposits minus withdrawals equals ending balance, and each ending balance equals the next period's beginning balance, to $0.00 variance, before transactions enter QuickBooks.
 - Before cleanup, repairing the existing file is compared with starting a clean one, and the trade-offs are discussed with the client on the first call.
 - Michelle Triglianos makes all accounting decisions; Sean Triglianos makes all data-verification and systems decisions.
-- The standard for finished books is that they match the bank statements as closely as the available records allow.
+- The standard for finished books is that every statement period matches to the cent; where a record is missing, the client is shown which one and why the period cannot close.
 - Projects end with an offboarding meeting in which Michelle walks the client through the work; Full Charge then disconnects from the client's file unless ongoing work is requested.
 
 ## 4. Quote tracks
-- AI-Accelerated: Our AI tooling enhances Michelle’s capabilities, allowing her to spend her hours on judgment instead of data entry. Michelle scrutinizes all of it. Full human attention across all work done. Data: no AI will train on your data and your data is removed from our systems at request or offboarding.
-- 100% Human-Only: Michelle does all of the accounting and bookkeeping without AI. Data work runs on fixed-rule scripts written for your project. No AI sees your data ever. For HIPAA-adjacent practices, privileged legal files, regulated vendors, and no-AI policies. Quoted on manual senior accounting scope, agreed before work starts.
+- AI-Accelerated: Our AI tooling enhances Michelle’s capabilities, allowing her to spend her hours on judgment instead of data entry. Michelle scrutinizes all of it. Full human attention across all work done. Your data: AI training stays off. When you ask, or at offboarding, we delete your working files and tell you what stays in backups or has to be kept by law, and for how long.
+- 100% Human-Only: Michelle does all of the accounting and bookkeeping without AI. Data work runs on fixed-rule scripts written for your project, not on AI. For privileged legal files, regulated vendors, and no-AI policies. Quoted on manual senior accounting scope, agreed before work starts.
 - Pricing: no generic public rates or hourly menus. Pricing depends on account count, years, statement quality, commingling, and the chosen track, and is discussed on the first call or after an initial review.
 
 ## 5. Services
-1. QuickBooks Online Cleanup & Rescue (https://fullcharge.biz/qbo-cleanup/): Bank feeds that imported the same months twice. Balances that went negative. Reconciliations someone forced to make the numbers match. We weigh repairing your file against starting a clean one, tell you what each would take, and then make the books match your statements.
+1. Cleanup & Rescue for QuickBooks Online (https://fullcharge.biz/qbo-cleanup/): Bank feeds that imported the same months twice. Balances that went negative. Reconciliations someone forced to make the numbers match. We weigh repairing your file against starting a clean one, tell you what each would take, and then make the books match your statements.
 2. Forensic PDF Reconstruction & Un-Commingling (https://fullcharge.biz/forensic-reconstruction/): Years of bank, credit card, and brokerage statements, with personal and business spending mixed together. We rebuild the ledger from the statements themselves, separate what belongs to the business, and prove every period ties out before anything goes into QuickBooks.
-3. QuickBooks Desktop to Online (https://fullcharge.biz/desktop-migration/): Intuit ended payroll, online banking, live support, and security updates for QuickBooks Desktop 2023 after May 31, 2026. A blind conversion carries every closed account and old error into the cloud. We move the timeframe you actually need, tie it to the statements, and leave the Desktop file intact as your archive.
+3. Moving from QuickBooks Desktop to Online (https://fullcharge.biz/desktop-migration/): Intuit ended payroll, online banking, live support, and security updates for QuickBooks Desktop 2023 after May 31, 2026. A blind conversion carries every closed account and old error into the cloud. We move the timeframe you actually need, tie it to the statements, and leave the Desktop file intact as your archive.
 4. Audit, Lender & Legal Readiness (https://fullcharge.biz/audit-lender-readiness/): A lender, an investor, opposing counsel, or a CPA is going to look closely. We rebuild and reconcile every account to its statements, so the P&L and balance sheet you hand over are backed line by line.
 5. White-Label Cleanup for CPAs, EAs & Attorneys (https://fullcharge.biz/white-label-cpa/): We clean up the books behind your engagement and hand them back reconciled, so your team can prepare, advise, and sign. US-based principals, books only, under non-poach terms. The client stays yours.
 6. Monthly Full-Charge Bookkeeping (https://fullcharge.biz/monthly-bookkeeping/): Most cleanups start with a few months nobody reconciled. We reconcile every active account every month and send you a P&L and balance sheet, so small problems get caught while they’re still small.
-7. Business & Personal Tax Preparation (https://fullcharge.biz/tax-preparation/): Michelle Triglianos prepares and signs federal and state returns for businesses and individuals across the US. When the books need work first, we do that first, so the return is built on numbers that reconcile.
+7. Business & Personal Tax Preparation (https://fullcharge.biz/tax-preparation/): Michelle Triglianos prepares and signs federal and California returns for businesses and individuals, goes over them with you, and hands them to you to file. When the books need work first, we do that first, so the return is built on numbers that reconcile.
 
 ## 6. Regulatory and scope boundaries
 - Michelle Triglianos prepares and signs returns as a paid tax preparer. Full Charge Business Solutions LLC does not represent clients before the IRS in audits, appeals, or collections — when representation is needed, we build the reconciled books your CPA, EA, or tax attorney requires.
 - Full Charge Business Solutions LLC is not a CPA firm, Enrolled Agent practice, or law firm.
+- Tax returns: Michelle Triglianos prepares and signs federal and California returns and reviews them with the client; the client files them.
 - Client QuickBooks files and records remain the client's property at all times.
+- Intuit, QuickBooks, and QuickBooks ProAdvisor are registered trademarks of Intuit Inc. Used with permission under the QuickBooks ProAdvisor Agreement.
 
 ## 7. House rules and public reputation
 - We say what’s wrong. Plainly, including the parts nobody wants to hear. Books nobody is honest about can’t be fixed.
 - No blame. A past bookkeeper, a bad conversion, years in a shoebox. How it got this way doesn’t change the fix.
-- $0.00, or it isn’t done. Every statement period reconciles to the cent. “Close enough” is not a status.
+- To the cent, or we show you what’s missing. Every statement period is checked. If one can’t close, you see exactly which record is missing and why. “Close enough” is not a status.
 - Your books stay yours. Your file, your records, your subscription, at every stage.
 - Thumbtack: 4.6 out of 5 stars across 55+ reviews and approximately 100 hires. Recurring review themes: straight answers, no upselling; calm under tight deadlines; clear s-corp and llc guidance; direct access to the principals.
