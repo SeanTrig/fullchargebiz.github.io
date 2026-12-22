@@ -1,6 +1,6 @@
-// Pre-deploy checks: files, compliance guardrails, agent digests, links, live routes, and the contact endpoint.
+// Pre-deploy checks: files, compliance guardrails, agent digests, links, and live routes.
 import assert from 'node:assert/strict';
-import { readFile, stat, rm, access } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { startServer } from './serve.mjs';
@@ -76,6 +76,7 @@ async function staticChecks() {
     const text = visibleText(html);
     assert.ok(html.includes('href="tel:+14242900157"'), `${f}: no tel link`);
     assert.ok(text.includes('(424) 290-0157'), `${f}: phone not visible`);
+    assert.ok(!/<form|<input|<textarea|data-callback/i.test(html), `${f}: form markup (the site collects nothing)`);
     assert.ok(html.includes('AI-Accelerated') && html.includes('Human-Only'), `${f}: quote tracks not mentioned`);
     assert.ok(html.includes(DISCLOSURE.slice(0, 60)), `${f}: regulatory disclosure missing`);
     for (const [name, re] of BANNED) assert.ok(!re.test(html), `${f}: banned pattern "${name}"`);
@@ -114,23 +115,8 @@ async function serverChecks() {
     assert.equal(nf.status, 404);
     assert.ok((await nf.text()).includes('doesn’t tie out'), '404 page not served');
     console.log(`PASS  ${routes.length} routes return 200; unknown route returns the 404 page`);
-
-    const bad = await fetch(`${base}/api/contact`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: '', phone: '1' }) });
-    assert.equal(bad.status, 400, 'invalid lead should be rejected');
-    const ok = await fetch(`${base}/api/contact`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: 'Verify Script', phone: '424-555-0188', need: 'QuickBooks Online Cleanup & Rescue', quote_track: '100% Human-Only', message: 'verify', page: '/' }),
-    });
-    assert.equal(ok.status, 200);
-    assert.equal((await ok.json()).ok, true);
-    await access(path.resolve('.local/submissions.jsonl'));
-    const saved = await readFile(path.resolve('.local/submissions.jsonl'), 'utf8');
-    assert.ok(saved.includes('[Quote preference: 100% Human-Only]'), 'quote track not recorded');
-    console.log('PASS  POST /api/contact rejects bad input, accepts and records a valid lead');
   } finally {
     server.close();
-    await rm(path.resolve('.local'), { recursive: true, force: true });
   }
 }
 

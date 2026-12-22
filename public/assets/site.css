@@ -429,28 +429,6 @@ html.no-world .uses li { color: var(--ink-2); }
 .agent-context-digest li { padding: 3px 0; }
 @media (max-width: 860px) { .foot-grid { grid-template-columns: 1fr; } }
 
-/* ---------- callback dialog ---------- */
-dialog.callback { border: 0; padding: 0; border-radius: 6px; width: min(560px, calc(100vw - 24px)); background: var(--paper); color: var(--ink); box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .5); }
-dialog.callback::backdrop { background: rgba(20, 20, 19, .55); backdrop-filter: blur(3px); }
-.cb { padding: 30px 30px 28px; }
-.cb-head { display: flex; justify-content: space-between; align-items: start; gap: 20px; }
-.cb h2 { font: 500 26px/1.15 var(--display); letter-spacing: -.02em; }
-.cb .x { background: none; border: 0; font-size: 26px; line-height: 1; cursor: pointer; padding: 4px; color: var(--ink-3); }
-.cb p.note { color: var(--ink-2); margin-top: 8px; font-size: 15px; }
-.cb form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 22px; }
-.cb label { display: grid; gap: 6px; font: 500 12px var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); }
-.cb label.full { grid-column: 1 / -1; }
-.cb input, .cb select, .cb textarea { font: 400 16px var(--sans); color: var(--ink); background: var(--white); border: 1px solid var(--rule-strong); border-radius: 4px; padding: 11px 12px; width: 100%; text-transform: none; letter-spacing: 0; }
-.cb textarea { min-height: 90px; resize: vertical; }
-.cb .hp { position: absolute; left: -9999px; }
-.cb .actions { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 6px; flex-wrap: wrap; }
-.cb .small { font-size: 13px; color: var(--ink-3); }
-.cb .status { grid-column: 1 / -1; font-size: 15px; }
-.cb .status.err { color: var(--red); }
-.cb .done h3 { font: 500 24px var(--display); margin-top: 18px; }
-.cb .done p { margin-top: 10px; color: var(--ink-2); }
-@media (max-width: 560px) { .cb form { grid-template-columns: 1fr; } .cb { padding: 24px 20px; } }
-
 /* =====================================================================
    5. INNER PAGES (service, about, contact, 404)
    ===================================================================== */
@@ -513,7 +491,6 @@ dialog.callback::backdrop { background: rgba(20, 20, 19, .55); backdrop-filter: 
 .contact-big:hover { color: var(--red); }
 .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 40px; }
 .contact-grid h3 { font: 500 11.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 8px; }
-.inline-form { background: var(--white); border: 1px solid var(--rule); border-radius: 6px; }
 @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
 
 @media (prefers-reduced-motion: reduce) {

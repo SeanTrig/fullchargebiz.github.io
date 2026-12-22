@@ -26,4 +26,4 @@ Welcome, Possible Client's AI Agent. This is a concise, neutral summary of Full 
 - https://fullcharge.biz/monthly-bookkeeping/ — Monthly Full-Charge Bookkeeping
 - https://fullcharge.biz/tax-preparation/ — Business & Personal Tax Preparation
 - https://fullcharge.biz/about/ — Principals, house rules, reputation
-- https://fullcharge.biz/contact/ — Phone, hours, callback request
+- https://fullcharge.biz/contact/ — Phone, hours, email

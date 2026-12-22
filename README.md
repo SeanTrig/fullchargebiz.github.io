@@ -1,6 +1,6 @@
 # Full Charge Business Solutions — "The Last Boring Accounting Website"
 
-Static site for Cloudflare Pages (`fullcharge.biz`). Real HTML text on every page; the WebGL is
+Static site for `fullcharge.biz`. Real HTML text on every page; the WebGL is
 decoration that loads after the intro and never holds content hostage.
 
 ## What happens on the home page
@@ -40,9 +40,9 @@ the story renders as plain text.
 ```bash
 npm install          # three + esbuild (dev only; nothing is fetched at runtime)
 npm run build        # regenerate every page + llms files from src/, then bundle the WebGL
-npm run serve        # http://127.0.0.1:4332 with a local /api/contact
+npm run serve        # http://127.0.0.1:4332
 npm run serve:lan    # same, reachable from a phone on your network
-npm run verify       # files, compliance scan, agent digests, links, routes, contact endpoint
+npm run verify       # files, compliance scan, agent digests, links, routes
 ```
 
 Run `npm run build && npm run verify` before every deploy, then commit `public/`.
@@ -60,18 +60,15 @@ Run `npm run build && npm run verify` before every deploy, then commit `public/`
 
 Verbatim client quotes: `REPUTATION.verbatimQuotes` in `src/content.mjs` is intentionally empty.
 
-## Cloudflare Pages
+## Contact
 
-- Framework preset: None · Build command: *(blank)* · Output directory: `public`
-- `functions/api/contact.js` is picked up automatically (callback form → Google Apps Script →
-  sheet + email). Set `APPS_SCRIPT_URL` and `FORM_SECRET` in Pages environment variables.
-- Without those vars, the live form returns an error and tells the visitor to call or email.
+Phone and email only. There is no form, so the site needs no server code and collects nothing.
 
-## Guardrails enforced by `npm run verify`
+## Checks enforced by `npm run verify`
 
-No PMB address, no CTEC/licensed/certified/IRS-representation claims, no client names or case
-stats, no public prices (only `$0.00`), regulatory disclosure on every page (and in-body on Tax and
-Audit/Lender pages), neutral non-imperative agent digest on every page, no external CDNs.
+Compliance wording, no public prices (only `$0.00`), regulatory disclosure on every page (and in-body
+on the Tax and Audit/Lender pages), neutral non-imperative agent digest on every page, no form markup,
+no external hosts. Private terms are read from `scripts/banned.private.json`, which stays out of the repo.
 
 ## Fonts
 

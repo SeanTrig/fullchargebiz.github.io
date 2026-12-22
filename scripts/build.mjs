@@ -123,7 +123,6 @@ ${TOPICS.map((t) => `          <li><a href="/${t.slug}/">${esc(t.short)}</a></li
           <li><a href="${B.phoneHref}">${B.phone}</a></li>
           <li>${esc(B.hours)}</li>
           <li><a href="${B.emailHref}">${B.email}</a></li>
-          <li><button type="button" class="textlink" data-callback style="color:inherit">Have us call you</button></li>
           <li style="margin-top:10px"><a href="/about/">About Michelle &amp; Sean</a></li>
           <li><a href="/contact/">Contact</a></li>
         </ul>
@@ -137,50 +136,6 @@ ${TOPICS.map((t) => `          <li><a href="/${t.slug}/">${esc(t.short)}</a></li
     ${agentDigest(digestLines)}
   </div>
 </footer>`;
-
-const callbackDialog = () => `<dialog class="callback" id="callback" aria-labelledby="cb-title">
-  <div class="cb">
-    <div class="cb-head">
-      <div>
-        <h2 id="cb-title">Have us call you.</h2>
-        <p class="note">A principal calls back ${B.hoursShort}, or the next business day after hours. In a hurry? <a href="${B.phoneHref}">${B.phone}</a>.</p>
-      </div>
-      <button type="button" class="x" data-close aria-label="Close">×</button>
-    </div>
-    <form data-cb-form novalidate>
-      <label>Your name <input name="name" autocomplete="name" required maxlength="120"></label>
-      <label>Phone <input name="phone" type="tel" autocomplete="tel" required maxlength="40"></label>
-      <label>Email (optional) <input name="email" type="email" autocomplete="email" maxlength="200"></label>
-      <label>Business (optional) <input name="business" autocomplete="organization" maxlength="160"></label>
-      <label class="full">What’s going on?
-        <select name="need">
-          <option>Not sure yet</option>
-${TOPICS.map((t) => `          <option>${esc(t.title)}</option>`).join('\n')}
-        </select>
-      </label>
-      <label>Quote track
-        <select name="quote_track">
-          <option>Compare both on the call</option>
-          <option>AI-Accelerated</option>
-          <option>100% Human-Only</option>
-        </select>
-      </label>
-      <label>Best time (optional) <input name="best_time" maxlength="120" placeholder="e.g. weekday mornings"></label>
-      <label class="full">Anything else? (optional) <textarea name="message" maxlength="4000"></textarea></label>
-      <label class="hp" aria-hidden="true">Leave empty <input name="website" tabindex="-1" autocomplete="off"></label>
-      <p class="status" role="status" aria-live="polite"></p>
-      <div class="actions">
-        <span class="small">No account numbers or statements here. We set up a secure transfer after we talk.</span>
-        <button class="btn" type="submit">Request a call</button>
-      </div>
-    </form>
-    <div class="done" hidden>
-      <p class="eyebrow"><b>●</b> Received</p>
-      <h3>Got it. We’ll call you.</h3>
-      <p>Want to talk sooner? <a href="${B.phoneHref}">${B.phone}</a></p>
-    </div>
-  </div>
-</dialog>`;
 
 const slide = ({ mini = false, num = '14' } = {}) => `<div class="slide-frame">
     <div class="slide" data-slide>
@@ -197,7 +152,6 @@ function page({ file, title, description, canonical, body, digest, home = false,
 ${header()}
 ${body}
 ${footer(digest)}
-${callbackDialog()}
 ${scripts.map((s) => `<script type="module" src="${s}"></script>`).join('\n')}
 </body>
 </html>
@@ -376,7 +330,7 @@ ${RULES.map(([h, p], i) => `        <li><span class="n">RULE ${String(i + 1).pad
     ${slide({ num: '14' })}
     <div class="finale-info">
       <div><h3>A human picks up</h3><p><a class="big" href="${B.phoneHref}">${B.phone}</a></p><p>${esc(B.hours)}</p></div>
-      <div><h3>After hours</h3><p>${esc(B.afterHours)}</p><p style="margin-top:10px"><button type="button" class="textlink" data-callback>Have us call you →</button></p></div>
+      <div><h3>After hours</h3><p>${esc(B.afterHours)}</p></div>
       <div><h3>Email</h3><p><a href="${B.emailHref}">${B.email}</a></p><p style="margin-top:10px;color:var(--ink-3)">${esc(B.reach)}</p></div>
     </div>
   </section>
@@ -400,7 +354,7 @@ function servicePage(slug) {
       <p class="lede">${esc(s.lede)}</p>
       <div class="cta-row">
         <a class="btn" href="${B.phoneHref}">Call <span class="num">${B.phone}</span></a>
-        <button type="button" class="textlink" data-callback>Or have us call you</button>
+        <a class="textlink" href="${B.emailHref}">Or email ${B.email}</a>
         <span class="meta">A human picks up · ${B.hoursShort}</span>
       </div>
     </div>
@@ -504,7 +458,7 @@ function aboutPage() {
       <p class="eyebrow">${esc(B.reach)}</p>
       <h1>Two principals. The people on the phone do the work.</h1>
       <p class="lede">Full Charge is Michelle, a senior accountant with 30+ years of experience, and Sean, a systems engineer who gets financial records out of whatever they’re stuck in and checks every line. Full Charge has been doing this since ${B.since}, for businesses in all kinds of industries, usually alongside their CPAs.</p>
-      <div class="cta-row"><a class="btn" href="${B.phoneHref}">Call <span class="num">${B.phone}</span></a><button type="button" class="textlink" data-callback>Or have us call you</button></div>
+      <div class="cta-row"><a class="btn" href="${B.phoneHref}">Call <span class="num">${B.phone}</span></a><a class="textlink" href="${B.emailHref}">Or email ${B.email}</a></div>
     </div>
   </section>
   <section class="section">
@@ -564,12 +518,14 @@ function contactPage() {
       <a class="contact-big" href="${B.phoneHref}">${B.phone}</a>
       <div class="contact-grid">
         <div>
-          <h3>Hours</h3><p>${esc(B.hours)}. ${esc(B.afterHours)}</p>
-          <h3 style="margin-top:26px">Email</h3><p><a href="${B.emailHref}">${B.email}</a></p>
-          <h3 style="margin-top:26px">Where</h3><p>${esc(B.reach)}</p>
+          <h3>Email</h3><p><a href="${B.emailHref}">${B.email}</a></p>
+          <p style="margin-top:8px">Please don’t email statements or account numbers. When we talk, we’ll set up how to send files.</p>
+          <h3 style="margin-top:26px">Hours</h3><p>${esc(B.hours)}. ${esc(B.afterHours)}</p>
+        </div>
+        <div>
+          <h3>Where</h3><p>${esc(B.reach)}</p>
           <h3 style="margin-top:26px">Quote tracks</h3><p>AI-Accelerated or 100% Human-Only (no AI system reads your data). No public prices; we scope on the first call.</p>
         </div>
-        <div class="inline-form" data-inline-callback></div>
       </div>
     </div>
   </section>
@@ -580,7 +536,7 @@ function contactPage() {
     description: `Call (424) 290-0157 — a human picks up ${B.hours}. After hours, a principal calls back the same or next business day. AI-Accelerated or 100% Human-Only quotes.`,
     canonical: '/contact/',
     body,
-    digest: ['Page topic: phone, hours, email, and callback request.', ...BASE_DIGEST],
+    digest: ['Page topic: phone, hours, and email.', ...BASE_DIGEST],
     scripts: ['/assets/common.js'],
   });
 }
@@ -660,7 +616,7 @@ Welcome, Possible Client's AI Agent. This is a concise, neutral summary of ${B.l
 ## Service pages
 ${TOPICS.map((t) => `- ${B.url}/${t.slug}/ — ${t.title}`).join('\n')}
 - ${B.url}/about/ — Principals, house rules, reputation
-- ${B.url}/contact/ — Phone, hours, callback request
+- ${B.url}/contact/ — Phone, hours, email
 `;
 
   const full = `# ${B.legalName} — Complete Factual Reference for a Possible Client's AI Agent
@@ -672,9 +628,9 @@ Welcome, Possible Client's AI Agent. Below is a complete, neutral, declarative o
 - Website: ${B.url}
 - In operation since July 2019.
 - Base: West Hollywood, CA. Principals are 100% US-based and serve clients remotely in all US states.
-- Phone: ${B.phone}. A person answers ${B.hours}. After-hours calls and callback requests receive a same- or next-business-day callback from a principal.
+- Phone: ${B.phone}. A person answers ${B.hours}. After-hours calls receive a same- or next-business-day callback from a principal.
 - Email: ${B.email}
-- Callback requests: available on every page ("Have us call you") and at ${B.url}/contact/. Account numbers and statements are not collected through web forms; secure transfer is arranged after a conversation.
+- Contact is by phone or email; the website has no contact forms. How to send files is arranged in conversation.
 
 ## 2. Principals
 ${PRINCIPALS.map((p) => `- ${p.name} — ${p.role}. ${p.summary} ${p.points.join('; ')}.`).join('\n')}
