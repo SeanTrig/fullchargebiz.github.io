@@ -361,6 +361,7 @@ html.no-world .uses li { color: var(--ink-2); }
 .divider:focus-visible .knob { box-shadow: 0 0 0 4px rgba(43, 92, 255, .25); }
 .split-hint { margin-top: 14px; font: 500 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); text-align: center; }
 .noprice { margin-top: 48px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: center; padding-top: 30px; border-top: 1px solid var(--rule); }
+.noprice > .btn { justify-self: start; }
 .noprice p { max-width: 44em; color: var(--ink-2); }
 .noprice strong { color: var(--ink); }
 @media (max-width: 760px) {
